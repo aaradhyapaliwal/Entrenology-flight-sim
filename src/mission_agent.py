@@ -149,10 +149,18 @@ class RocketFlightControllerAgent:
 
 
 if __name__ == "__main__":
-    # Test Falcon 9 with Max-Q structural safety check
-    f9_agent = RocketFlightControllerAgent(FALCON_9)
-    f9_agent.evaluate_mission(target_payload_kg=16000)
+    import sys
 
-    # Test Electron with Max-Q structural safety check
-    electron_agent = RocketFlightControllerAgent(ELECTRON)
-    electron_agent.evaluate_mission(target_payload_kg=250)
+    # Read selected rocket from command-line argument (default to FALCON_9)
+    rocket_choice = sys.argv[1] if len(sys.argv) > 1 else "FALCON_9"
+
+    specs_map = {
+        "FALCON_9": (FALCON_9, 16000),
+        "ELECTRON": (ELECTRON, 250),
+        "GENERIC_2STAGE": (GENERIC_2STAGE, 750)
+    }
+
+    selected_spec, target_payload = specs_map.get(rocket_choice, (FALCON_9, 16000))
+
+    agent = RocketFlightControllerAgent(selected_spec)
+    agent.evaluate_mission(target_payload_kg=target_payload)

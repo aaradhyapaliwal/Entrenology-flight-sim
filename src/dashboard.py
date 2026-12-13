@@ -44,14 +44,16 @@ class MissionControlDashboard:
         self.console.config(state='disabled')
 
     def run_script(self, script_name):
-        self.log(f"--- Executing {script_name} ---")
+        selected_vehicle = self.rocket_var.get()
+        self.log(f"--- Executing {script_name} for {selected_vehicle} ---")
         try:
             # Get the exact absolute directory where dashboard.py lives
             current_dir = os.path.dirname(os.path.abspath(__file__))
             script_path = os.path.join(current_dir, script_name)
 
+            # Pass the selected vehicle to the script
             process = subprocess.Popen(
-                ["python", script_path],
+                ["python", script_path, selected_vehicle],
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True
             )
             stdout, stderr = process.communicate()
